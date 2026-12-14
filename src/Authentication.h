@@ -3,18 +3,23 @@
 
 #include <string>
 #include <vector>
+#include <functional>
 #include "User.h"
 
 class Authentication
 {
-private:
+  private:
     std::vector<User*> users;
-public:
+  public:
     Authentication();
     ~Authentication();
-    
+
     User* registerUser(const std::string& username, const std::string& email,
-                       const std::string& password);
+        const std::string& password,
+        const std::function<void(const std::string&)>& saveHash = {});
+
+    User* restoreUser(const std::string& username, const std::string& email,
+        const std::string& passwordHash);
 
     User* login( const std::string& username, const std::string& password);
     void logout(User* user);

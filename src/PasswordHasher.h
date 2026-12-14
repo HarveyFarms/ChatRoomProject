@@ -5,7 +5,7 @@
 
 class PasswordHasher
 {
-public:
+  public:
     static std::string hashPassword(const std::string& password);
 
     static bool verifyPassword(

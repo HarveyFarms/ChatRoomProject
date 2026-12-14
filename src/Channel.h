@@ -8,20 +8,20 @@
 
 class Channel
 {
-private:
+  private:
     QString channelID;
     QString name;
 
     QList<QTcpSocket*> members;
     QList<QJsonObject> messageHistory;
 
+  public:
     static constexpr int MAX_HISTORY = 100;
-
-public:
+    static constexpr int MAX_PENDING_BYTES = 1024 * 1024;
     Channel(
         const QString& id,
         const QString& channelName
-    );
+        );
 
     // Getters
     QString getChannelID() const;

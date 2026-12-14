@@ -7,11 +7,11 @@
 
 enum class UserStatus
 {
-    ONLINE,
-        OFFLINE,
-        AWAY,
-        DO_NOT_DISTURB
-        };
+  ONLINE,
+  OFFLINE,
+  AWAY,
+  DO_NOT_DISTURB
+};
 
 class User
 {
@@ -27,9 +27,9 @@ class User
 
   public:
     User(const std::string & userID,
-         const std::string& username,
-         const std::string& email,
-         const std::string& passwordHash);
+        const std::string& username,
+        const std::string& email,
+        const std::string& passwordHash);
 
     //Getters
     std::string getUserID() const;
@@ -46,7 +46,7 @@ class User
     //Setters
     void setUsername(const std::string & username);
     void setDisplayName(const std::string& displayName);
-    
+
 
 
 

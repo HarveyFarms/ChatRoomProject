@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/chat_client.dir/link.d"
+  "CMakeFiles/chat_client.dir/src/MediaPreview.cpp.o"
+  "CMakeFiles/chat_client.dir/src/MediaPreview.cpp.o.d"
   "CMakeFiles/chat_client.dir/src/client.cpp.o"
   "CMakeFiles/chat_client.dir/src/client.cpp.o.d"
   "chat_client"
