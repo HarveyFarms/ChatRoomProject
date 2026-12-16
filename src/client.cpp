@@ -567,6 +567,12 @@ class TerminalWindow : public QWidget
         "  /channels\n"
         "  /create-channel gaming\n"
         "  /join gaming\n\n"
+        "  /mod help               - moderation commands\n"
+        "  /mod ban USER           - permanently ban a user\n"
+        "  /mod ban USER SECONDS   - temporarily ban a user\n"
+        "  /mod unban USER         - unban a user\n"
+        "  /mod promote USER       - promote a member\n"
+        "  /mod demote USER        - demote a moderator\n"
         "After joining a channel, type a message and press Enter.\n"
         );
   }
@@ -808,6 +814,72 @@ class TerminalWindow : public QWidget
       return;
     }
 
+    
+// Moderation commands
+    if (parts[0] == "/mod")
+    {
+        if (parts.size() == 2 && parts[1] == "help")
+        {
+            print(
+                "MODERATION COMMANDS\n"
+                "/mod ban USER\n"
+                "/mod ban USER SECONDS\n"
+                "/mod unban USER\n"
+                "/mod promote USER\n"
+                "/mod demote USER\n"
+                );
+            return;
+        }
+
+        if (parts.size() < 3 || parts.size() > 4)
+        {
+            print("Usage: /mod ban|unban|promote|demote USER [SECONDS]");
+            return;
+        }
+
+        const QString action = parts[1].toLower();
+
+        if (action != "ban" &&
+            action != "unban" &&
+            action != "promote" &&
+            action != "demote")
+        {
+            print("[error] Unknown moderation action.");
+            return;
+        }
+
+        if (action != "ban" && parts.size() != 3)
+        {
+            print("[error] This command does not accept a duration.");
+            return;
+        }
+
+        QJsonObject request{
+            {"type", "moderation"},
+            {"action", action},
+            {"target", parts[2]}
+        };
+
+        if (parts.size() == 4)
+        {
+            bool ok = false;
+
+            qint64 duration = parts[3].toLongLong(&ok);
+
+            if (!ok || duration <= 0 || duration > 315360000)
+            {
+                print("[error] Duration must be between 1 and 315360000 seconds.");
+                return;
+            }
+
+            request.insert("duration", static_cast<double>(duration));
+        }
+
+        send(request);
+        return;
+    }
+
+
     if (parts[0] == "/attach")
     {
       if (parts.size() == 1)
@@ -911,18 +983,24 @@ class TerminalWindow : public QWidget
       // Online users
       else if (type == "users")
       {
-        QStringList names;
+          QJsonArray usersArray = m["users"].toArray();
 
-        for (const auto& v : m["names"].toArray())
-        {
-          names.append(v.toString());
-        }
+          print("----- ONLINE USERS -----");
 
-        print(
-            QString("[online: %1] %2")
-            .arg(names.size())
-            .arg(names.join(", "))
-            );
+          for (const auto& value : usersArray)
+          {
+              QJsonObject user = value.toObject();
+
+              print(
+                  user["username"].toString()
+                  + " | Role: "
+                  + user["role"].toString()
+                  );
+          }
+
+          print("------------------------");
+
+          print("Online users: " + QString::number(usersArray.size()));
       }
 
       // Available channels
@@ -1000,12 +1078,13 @@ class TerminalWindow : public QWidget
         handleMedia(type, m);
       }
 
-      // Notices and errors
-      else if (type == "notice" || type == "error")
+      // Notices, errors and moderation responses
+      else if (type == "notice" ||
+               type == "error" ||
+               type == "moderation_result")
       {
-        print("[" + type + "] " + m["text"].toString());
+          print("[" + type + "] " + m["text"].toString());
       }
-    }
 
     if (socket.bytesAvailable() >= 8192)
     {
@@ -1013,7 +1092,7 @@ class TerminalWindow : public QWidget
       socket.abort();
     }
   }
-
+  }
   public:
 
   TerminalWindow()

@@ -3,16 +3,18 @@
 
 //Constructor
 User::User(const std::string& userID_,
-    const std::string& username_,
-    const std::string& email_,
-    const std::string& passwordHash_)
-  : userID(userID_),
-  username(username_),
-  displayName(username_),
-  email(email_),
-  passwordHash(passwordHash_),
-  status(UserStatus::OFFLINE),
-  banned(false)
+           const std::string& username_,
+           const std::string& email_,
+           const std::string& passwordHash_)
+    : userID(userID_),
+      username(username_),
+      displayName(username_),
+      email(email_),
+      passwordHash(passwordHash_),
+      status(UserStatus::OFFLINE),
+      role(UserRole::MEMBER),
+      banned(false)
+
 {}
 
 //Getters
@@ -107,6 +109,16 @@ void User::ban()
 void User::unban()
 {
   banned = false;
+}
+
+UserRole User::getRole() const
+{
+    return role;
+}
+
+void User::setRole(UserRole role)
+{
+    this->role = role;
 }
 
 void User::debugPrint() const
