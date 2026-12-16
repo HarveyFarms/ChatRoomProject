@@ -2,142 +2,163 @@
 #include "PasswordHasher.h"
 
 #include <iostream>
-#include <stdexcept>
+#include <QUuid>
 
 Authentication::Authentication()
 {}
 
 Authentication::~Authentication()
 {
-  for (User* user : users)
-  {
-    delete user;
-  }
+    for (User* user : users)
+    {
+        delete user;
+    }
 
-  users.clear();
+    users.clear();
 }
 
 User* Authentication::registerUser(
     const std::string& username,
     const std::string& email,
     const std::string& password,
-    const std::function<void(const std::string&)>& saveHash)
+    const std::function<void(
+        const std::string&,
+        const std::string&,
+        UserRole
+    )>& saveAccount)
 {
-  // Check if username already exists
-  if (findUserByUsername(username) != nullptr) {
-    std::cout << "Username already exists.\n";
-    return nullptr;
-  }
+    if (findUserByUsername(username) != nullptr)
+    {
+        std::cout << "Username already exists.\n";
+        return nullptr;
+    }
 
-  // Check if email already exists
-  if (findUserByEmail(email) != nullptr) {
-    std::cout << "Email already registered.\n";
-    return nullptr;
-  }
+    if (findUserByEmail(email) != nullptr)
+    {
+        std::cout << "Email already registered.\n";
+        return nullptr;
+    }
 
-  // Hash the password
-  std::string passwordHash =
-    PasswordHasher::hashPassword(password);
+    std::string passwordHash =
+        PasswordHasher::hashPassword(password);
 
-  if (saveHash)
-  {
-    saveHash(passwordHash);
-  }
-  return restoreUser(username, email, passwordHash);
+    std::string userId =
+        QUuid::createUuid()
+        .toString(QUuid::WithoutBraces)
+        .toStdString();
+
+    UserRole role = users.empty()
+        ? UserRole::OWNER
+        : UserRole::MEMBER;
+
+    // Save the account before adding it to memory.
+    if (saveAccount)
+    {
+        saveAccount(userId, passwordHash, role);
+    }
+
+    User* newUser = new User(
+        userId,
+        username,
+        email,
+        passwordHash
+    );
+
+    newUser->setRole(role);
+
+    users.push_back(newUser);
+
+    return newUser;
 }
 
 User* Authentication::restoreUser(
+    const std::string& id,
     const std::string& username,
     const std::string& email,
-    const std::string& passwordHash)
+    const std::string& passwordHash,
+    UserRole role)
 {
-  // Generate a simple ID
-  std::string userId =
-    std::to_string(users.size() + 1);
+    User* newUser = new User(
+        id,
+        username,
+        email,
+        passwordHash
+    );
 
-  // Create the user using the hash
-  User* newUser = new User(
-      userId,
-      username,
-      email,
-      passwordHash
-      );
+    newUser->setRole(role);
 
-  users.push_back(newUser);
+    users.push_back(newUser);
 
-  return newUser;
+    return newUser;
 }
 
 User* Authentication::login(
     const std::string& username,
     const std::string& password)
 {
-  // Find the user
-  User* user = findUserByUsername(username);
+    User* user = findUserByUsername(username);
 
-  if (user == nullptr) {
-    std::cout << "Invalid username or password.\n";
-    return nullptr;
-  }
+    if (user == nullptr)
+    {
+        return nullptr;
+    }
 
-  // Check if banned
-  if (user->isBanned()) {
-    std::cout << "This account has been banned.\n";
-    return nullptr;
-  }
+    if (user->isBanned())
+    {
+        return nullptr;
+    }
 
-  // Verify the password
-  if (!user->verifyPassword(password)) {
-    std::cout << "Invalid username or password.\n";
-    return nullptr;
-  }
+    if (!user->verifyPassword(password))
+    {
+        return nullptr;
+    }
 
-  // Successful login
-  user->setOnline();
+    user->setOnline();
 
-  std::cout << "Login successful. Welcome, "
-    << user->getUsername()
-    << "!\n";
+    std::cout << "Login successful. Welcome, "
+        << user->getUsername()
+        << "!\n";
 
-  return user;
+    return user;
 }
 
 void Authentication::logout(User* user)
 {
-  if (user == nullptr)
-  {
-    return;
-  }
+    if (user == nullptr)
+    {
+        return;
+    }
 
-  user->setOffline();
+    user->setOffline();
 
-  std::cout << user->getUsername() << " has logged out.\n";
+    std::cout << user->getUsername()
+        << " has logged out.\n";
 }
 
 User* Authentication::findUserByUsername(
     const std::string& username) const
 {
-  for (User* user : users)
-  {
-    if (user->getUsername() == username)
+    for (User* user : users)
     {
-      return user;
+        if (user->getUsername() == username)
+        {
+            return user;
+        }
     }
-  }
-  // User not found
-  return nullptr;
+
+    return nullptr;
 }
 
 User* Authentication::findUserByEmail(
     const std::string& email) const
 {
-  for (User* user : users)
-  {
-    if (user->getEmail() == email)
+    for (User* user : users)
     {
-      return user;
+        if (user->getEmail() == email)
+        {
+            return user;
+        }
     }
-  }
-  // User not found
-  return nullptr;
+
+    return nullptr;
 }

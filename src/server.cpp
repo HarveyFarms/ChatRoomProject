@@ -25,6 +25,7 @@
 #include "Channel.h"
 #include "ChatArchive.h"
 #include "MediaProtocol.h"
+#include "ModerationManager.h"
 
 class ChatServer : public QObject
 {
@@ -39,8 +40,9 @@ class ChatServer : public QObject
     std::unique_ptr<QSaveFile> file;
   };
 
-  QTcpServer listener;
-  ChatArchive archive;
+    QTcpServer listener;
+    ChatArchive archive;
+    ModerationManager moderation;
   QHash<QTcpSocket*, std::shared_ptr<Upload>> uploads;
 
   QHash<QTcpSocket*, QString> clients;
@@ -100,25 +102,48 @@ class ChatServer : public QObject
         });
   }
 
-  QJsonObject roster() const
-  {
-    QStringList names;
-
-    for (const auto& name : clients)
+    QJsonObject roster() const
     {
-      if (!name.isEmpty())
-      {
-        names.append(name);
-      }
+        QJsonArray usersArray;
+
+        for (auto it = authenticatedUsers.cbegin();
+             it != authenticatedUsers.cend(); ++it)
+        {
+            User* user = it.value();
+
+            if (user == nullptr)
+            {
+                continue;
+            }
+
+            QString role;
+
+            switch (user->getRole())
+            {
+                case UserRole::OWNER:
+                    role = "Owner";
+                    break;
+
+                case UserRole::MODERATOR:
+                    role = "Moderator";
+                    break;
+
+                case UserRole::MEMBER:
+                    role = "Member";
+                    break;
+            }
+
+            usersArray.append(QJsonObject{
+                    {"username", QString::fromStdString(user->getUsername())},
+                    {"role", role}
+                });
+        }
+
+        return {
+            {"type", "users"},
+            {"users", usersArray}
+        };
     }
-
-    names.sort(Qt::CaseInsensitive);
-
-    return {
-      {"type", "users"},
-      {"names", QJsonArray::fromStringList(names)}
-    };
-  }
 
   void announceRoster()
   {
@@ -341,6 +366,141 @@ class ChatServer : public QObject
     return false;
   }
 
+    
+    void handleModeration(QTcpSocket* s, const QJsonObject& m)
+    {
+        User* actor = authenticatedUsers.value(s, nullptr);
+
+        if (actor == nullptr)
+        {
+            error(s, "You must be logged in to use moderation.");
+            return;
+        }
+
+        const QString action = m["action"].toString();
+        const QString targetName = m["target"].toString().trimmed();
+
+        if (targetName.isEmpty())
+        {
+            error(s, "A target username is required.");
+            return;
+        }
+
+        User* target = authentication.findUserByUsername(
+            targetName.toStdString()
+            );
+
+        if (target == nullptr)
+        {
+            error(s, "User not found.");
+            return;
+        }
+
+        if (action == "ban")
+        {
+            qint64 duration = 0;
+
+            if (m.contains("duration"))
+            {
+                const QJsonValue value = m["duration"];
+
+                if (!value.isDouble() ||
+                    value.toDouble() < 1 ||
+                    value.toDouble() > 315360000 ||
+                    value.toDouble() != static_cast<double>(
+                        static_cast<qint64>(value.toDouble())
+                        ))
+                {
+                    error(s, "Invalid ban duration.");
+                    return;
+                }
+
+                duration = static_cast<qint64>(value.toDouble());
+            }
+
+            if (!moderation.banUser(actor, target, duration))
+            {
+                error(s, "Could not ban this user. Check your permissions.");
+                return;
+            }
+
+            send(s, {
+                    {"type", "moderation_result"},
+                    {"text", duration == 0
+                     ? targetName + " has been permanently banned."
+                     : targetName + " has been temporarily banned."}
+                });
+
+            // Disconnect the banned user if they are online.
+            for (auto it = authenticatedUsers.cbegin();
+                 it != authenticatedUsers.cend(); ++it)
+            {
+                if (it.value() == target)
+                {
+                    send(it.key(), {
+                            {"type", "notice"},
+                            {"text", "You have been banned."}
+                        });
+
+                    it.key()->disconnectFromHost();
+                }
+            }
+
+            return;
+        }
+
+        if (action == "unban")
+        {
+            if (!moderation.unbanUser(actor, target))
+            {
+                error(s, "Could not unban this user. Check your permissions.");
+                return;
+            }
+
+            send(s, {
+                    {"type", "moderation_result"},
+                    {"text", targetName + " has been unbanned."}
+                });
+
+            return;
+        }
+
+        if (action == "promote")
+        {
+            if (!moderation.promoteModerator(actor, target))
+            {
+                error(s, "Could not promote this user. Only the owner can promote members.");
+                return;
+            }
+
+            send(s, {
+                    {"type", "moderation_result"},
+                    {"text", targetName + " has been promoted to moderator."}
+                });
+
+            return;
+        }
+
+        if (action == "demote")
+        {
+            if (!moderation.demoteModerator(actor, target))
+            {
+                error(s, "Could not demote this user. Only the owner can demote moderators.");
+                return;
+            }
+
+            send(s, {
+                    {"type", "moderation_result"},
+                    {"text", targetName + " has been demoted to member."}
+                });
+
+            return;
+        }
+
+        error(s, "Unknown moderation command.");
+    }
+
+
 
   void handle(QTcpSocket* s, const QJsonObject& m)
   {
@@ -377,9 +537,18 @@ class ChatServer : public QObject
               name.toStdString(),
               email.toStdString(),
               password.toStdString(),
-              [this, &name, &email](const std::string& hash)
+              [this, &name, &email](
+                  const std::string& id,
+                  const std::string& hash,
+                  UserRole role)
               {
-              archive.addAccount(name, email, QString::fromStdString(hash));
+                  archive.addAccount(
+                      QString::fromStdString(id),
+                      name,
+                      email,
+                      QString::fromStdString(hash),
+                      role
+                      );
               }
               );
 
@@ -429,11 +598,13 @@ class ChatServer : public QObject
               );
 
         if (candidate == nullptr ||
-            candidate->isBanned() ||
+            moderation.isBanned(
+                QString::fromStdString(candidate->getUserID())
+                ) ||
             !candidate->verifyPassword(password.toStdString()))
         {
-          error(s, "Invalid username or password.");
-          return;
+            error(s, "Invalid username or password.");
+            return;
         }
 
         // Prevent duplicate connections
@@ -496,6 +667,12 @@ class ChatServer : public QObject
     if (handleChannelCommand(s, m, type))
     {
       return;
+    }
+
+    if (type == "moderation")
+    {
+        handleModeration(s, m);
+        return;
     }
 
     if (type == "users")
@@ -859,8 +1036,9 @@ class ChatServer : public QObject
 
   public:
 
-  explicit ChatServer(const QString& directory)
-    : archive(directory)
+    explicit ChatServer(const QString& directory)
+      : archive(directory),
+      moderation(archive)
   {
     try
     {

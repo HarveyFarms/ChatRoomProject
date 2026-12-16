@@ -13,6 +13,13 @@ enum class UserStatus
   DO_NOT_DISTURB
 };
 
+enum class UserRole
+{
+    OWNER,
+    MODERATOR,
+    MEMBER
+};
+
 class User
 {
   private:
@@ -23,6 +30,7 @@ class User
     std::string passwordHash;
 
     UserStatus status;
+    UserRole role;
     bool banned;
 
   public:
@@ -60,6 +68,9 @@ class User
     //Moderation
     void ban();
     void unban();
+
+    UserRole getRole() const;
+    void setRole(UserRole role);
 
     //Debug
     void debugPrint() const;
