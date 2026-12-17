@@ -238,6 +238,30 @@ src/MediaPreview.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/chat_client.dir/build.make CMakeFiles/chat_client.dir/src/MediaPreview.cpp.s
 .PHONY : src/MediaPreview.cpp.s
 
+src/ModerationManager.o: src/ModerationManager.cpp.o
+.PHONY : src/ModerationManager.o
+
+# target to build an object file
+src/ModerationManager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/chat_server.dir/build.make CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o
+.PHONY : src/ModerationManager.cpp.o
+
+src/ModerationManager.i: src/ModerationManager.cpp.i
+.PHONY : src/ModerationManager.i
+
+# target to preprocess a source file
+src/ModerationManager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/chat_server.dir/build.make CMakeFiles/chat_server.dir/src/ModerationManager.cpp.i
+.PHONY : src/ModerationManager.cpp.i
+
+src/ModerationManager.s: src/ModerationManager.cpp.s
+.PHONY : src/ModerationManager.s
+
+# target to generate assembly for a file
+src/ModerationManager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/chat_server.dir/build.make CMakeFiles/chat_server.dir/src/ModerationManager.cpp.s
+.PHONY : src/ModerationManager.cpp.s
+
 src/PasswordHasher.o: src/PasswordHasher.cpp.o
 .PHONY : src/PasswordHasher.o
 
@@ -356,6 +380,9 @@ help:
 	@echo "... src/MediaPreview.o"
 	@echo "... src/MediaPreview.i"
 	@echo "... src/MediaPreview.s"
+	@echo "... src/ModerationManager.o"
+	@echo "... src/ModerationManager.i"
+	@echo "... src/ModerationManager.s"
 	@echo "... src/PasswordHasher.o"
 	@echo "... src/PasswordHasher.i"
 	@echo "... src/PasswordHasher.s"

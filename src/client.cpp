@@ -1085,13 +1085,14 @@ class TerminalWindow : public QWidget
       {
           print("[" + type + "] " + m["text"].toString());
       }
+    }
 
+    // Only an incomplete frame remains after draining all complete lines.
     if (socket.bytesAvailable() >= 8192)
     {
       print("[error] Server frame too large.");
       socket.abort();
     }
-  }
   }
   public:
 

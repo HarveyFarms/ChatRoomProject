@@ -128,10 +128,24 @@ CMakeFiles/chat_server.dir/src/Authentication.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/chat_server.dir/src/Authentication.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ryanharvey/ChatRoomProject/src/Authentication.cpp -o CMakeFiles/chat_server.dir/src/Authentication.cpp.s
 
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o: CMakeFiles/chat_server.dir/flags.make
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o: /home/ryanharvey/ChatRoomProject/src/ModerationManager.cpp
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o: CMakeFiles/chat_server.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o -MF CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o.d -o CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o -c /home/ryanharvey/ChatRoomProject/src/ModerationManager.cpp
+
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/chat_server.dir/src/ModerationManager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ryanharvey/ChatRoomProject/src/ModerationManager.cpp > CMakeFiles/chat_server.dir/src/ModerationManager.cpp.i
+
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/chat_server.dir/src/ModerationManager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ryanharvey/ChatRoomProject/src/ModerationManager.cpp -o CMakeFiles/chat_server.dir/src/ModerationManager.cpp.s
+
 CMakeFiles/chat_server.dir/src/User.cpp.o: CMakeFiles/chat_server.dir/flags.make
 CMakeFiles/chat_server.dir/src/User.cpp.o: /home/ryanharvey/ChatRoomProject/src/User.cpp
 CMakeFiles/chat_server.dir/src/User.cpp.o: CMakeFiles/chat_server.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/chat_server.dir/src/User.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/chat_server.dir/src/User.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/chat_server.dir/src/User.cpp.o -MF CMakeFiles/chat_server.dir/src/User.cpp.o.d -o CMakeFiles/chat_server.dir/src/User.cpp.o -c /home/ryanharvey/ChatRoomProject/src/User.cpp
 
 CMakeFiles/chat_server.dir/src/User.cpp.i: cmake_force
@@ -145,7 +159,7 @@ CMakeFiles/chat_server.dir/src/User.cpp.s: cmake_force
 CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o: CMakeFiles/chat_server.dir/flags.make
 CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o: /home/ryanharvey/ChatRoomProject/src/PasswordHasher.cpp
 CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o: CMakeFiles/chat_server.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o -MF CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o.d -o CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o -c /home/ryanharvey/ChatRoomProject/src/PasswordHasher.cpp
 
 CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.i: cmake_force
@@ -162,6 +176,7 @@ chat_server_OBJECTS = \
 "CMakeFiles/chat_server.dir/src/Channel.cpp.o" \
 "CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o" \
 "CMakeFiles/chat_server.dir/src/Authentication.cpp.o" \
+"CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o" \
 "CMakeFiles/chat_server.dir/src/User.cpp.o" \
 "CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o"
 
@@ -172,6 +187,7 @@ chat_server: CMakeFiles/chat_server.dir/src/server.cpp.o
 chat_server: CMakeFiles/chat_server.dir/src/Channel.cpp.o
 chat_server: CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o
 chat_server: CMakeFiles/chat_server.dir/src/Authentication.cpp.o
+chat_server: CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o
 chat_server: CMakeFiles/chat_server.dir/src/User.cpp.o
 chat_server: CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o
 chat_server: CMakeFiles/chat_server.dir/build.make
@@ -183,7 +199,7 @@ chat_server: /usr/lib64/libargon2.so
 chat_server: /usr/lib64/librt.a
 chat_server: /usr/lib64/libdl.a
 chat_server: CMakeFiles/chat_server.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable chat_server"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ryanharvey/ChatRoomProject/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable chat_server"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/chat_server.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

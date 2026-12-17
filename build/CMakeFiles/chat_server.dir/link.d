@@ -6,6 +6,7 @@ chat_server: \
   CMakeFiles/chat_server.dir/src/Channel.cpp.o \
   CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o \
   CMakeFiles/chat_server.dir/src/Authentication.cpp.o \
+  CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o \
   CMakeFiles/chat_server.dir/src/User.cpp.o \
   CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o \
   /usr/lib64/libQt6Network.so.6.11.2 \
@@ -114,6 +115,8 @@ CMakeFiles/chat_server.dir/src/Channel.cpp.o:
 CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o:
 
 CMakeFiles/chat_server.dir/src/Authentication.cpp.o:
+
+CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o:
 
 CMakeFiles/chat_server.dir/src/User.cpp.o:
 

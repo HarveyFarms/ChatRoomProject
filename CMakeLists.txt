@@ -13,6 +13,7 @@ add_executable(chat_server
     src/Channel.cpp
     src/ChatArchive.cpp
     src/Authentication.cpp
+    src/ModerationManager.cpp
     src/User.cpp
     src/PasswordHasher.cpp
 )

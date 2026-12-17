@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/ryanharvey/ChatRoomProject/src/Authentication.cpp" "CMakeFiles/chat_server.dir/src/Authentication.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/Authentication.cpp.o.d"
   "/home/ryanharvey/ChatRoomProject/src/Channel.cpp" "CMakeFiles/chat_server.dir/src/Channel.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/Channel.cpp.o.d"
   "/home/ryanharvey/ChatRoomProject/src/ChatArchive.cpp" "CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o.d"
+  "/home/ryanharvey/ChatRoomProject/src/ModerationManager.cpp" "CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o.d"
   "/home/ryanharvey/ChatRoomProject/src/PasswordHasher.cpp" "CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o.d"
   "/home/ryanharvey/ChatRoomProject/src/User.cpp" "CMakeFiles/chat_server.dir/src/User.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/User.cpp.o.d"
   "/home/ryanharvey/ChatRoomProject/src/server.cpp" "CMakeFiles/chat_server.dir/src/server.cpp.o" "gcc" "CMakeFiles/chat_server.dir/src/server.cpp.o.d"

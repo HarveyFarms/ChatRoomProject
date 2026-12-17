@@ -6,6 +6,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/chat_server.dir/src/Channel.cpp.o.d"
   "CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o"
   "CMakeFiles/chat_server.dir/src/ChatArchive.cpp.o.d"
+  "CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o"
+  "CMakeFiles/chat_server.dir/src/ModerationManager.cpp.o.d"
   "CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o"
   "CMakeFiles/chat_server.dir/src/PasswordHasher.cpp.o.d"
   "CMakeFiles/chat_server.dir/src/User.cpp.o"

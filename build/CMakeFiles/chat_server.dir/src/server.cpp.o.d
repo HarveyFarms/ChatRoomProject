@@ -382,4 +382,5 @@ CMakeFiles/chat_server.dir/src/server.cpp.o: \
  /home/ryanharvey/ChatRoomProject/src/MediaProtocol.h \
  /usr/include/qt6/QtCore/QMimeDatabase \
  /usr/include/qt6/QtCore/qmimedatabase.h \
- /usr/include/qt6/QtCore/qmimetype.h
+ /usr/include/qt6/QtCore/qmimetype.h \
+ /home/ryanharvey/ChatRoomProject/src/ModerationManager.h
